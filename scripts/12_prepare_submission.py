@@ -79,17 +79,21 @@ def copy_file(src: Path, dst: Path) -> None:
     shutil.copy2(src, dst)
 
 
+def should_skip_support_file(path: Path) -> bool:
+    return "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}
+
+
 def copy_tree_filtered(src: Path, dst: Path, patterns: tuple[str, ...] | None = None) -> None:
     dst.mkdir(parents=True, exist_ok=True)
     if patterns is None:
         for item in src.rglob("*"):
-            if item.is_file():
+            if item.is_file() and not should_skip_support_file(item):
                 rel = item.relative_to(src)
                 copy_file(item, dst / rel)
     else:
         for pattern in patterns:
             for item in src.rglob(pattern):
-                if item.is_file():
+                if item.is_file() and not should_skip_support_file(item):
                     rel = item.relative_to(src)
                     copy_file(item, dst / rel)
 
@@ -99,7 +103,7 @@ def zip_dir(src: Path, zip_path: Path) -> None:
         zip_path.unlink()
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         for item in src.rglob("*"):
-            if item.is_file():
+            if item.is_file() and not should_skip_support_file(item):
                 z.write(item, item.relative_to(src.parent))
 
 

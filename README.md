@@ -14,6 +14,9 @@ S_p1_final = clip(S_raw * (0.82 + 0.18G_valid) - P_p1, 0, 100)
 - `outputs/tables/attachment1_problem1_final_grades.csv`
 - `outputs/tables/problem1_grade_methods_comparison.csv`
 - `outputs/tables/problem1_grade_transition.csv`
+- `outputs/tables/attachment1_problem1_semantic_final_grades.csv`
+- `outputs/tables/problem1_semantic_calibration_candidates.csv`
+- `outputs/tables/problem1_semantic_grade_centers.csv`
 - `outputs/tables/problem2_key_feature_weights.csv`
 - `outputs/tables/attachment3_gap_matrix.csv`
 - `outputs/tables/attachment3_revision_gain_from_q1_q2.csv`
@@ -31,11 +34,16 @@ python scripts\30_problem1_final_score.py
 python scripts\31_audit_problem1_distribution.py
 python scripts\32_generate_problem1_final_figures.py
 python scripts\29_problem3_linkage_q1_q2.py
+python scripts\35_problem1_semantic_grade_calibration.py
+python scripts\36_audit_semantic_grade_calibration.py
+python scripts\37_generate_semantic_grade_figures.py
 python scripts\33_final_problem1_audit.py
 python scripts\34_final_q1_q2_q3_linkage_audit.py
 ```
 
 当前附件 1 `S_p1_final` 聚类最终分布为：优秀 7 篇、良好 11 篇、中等 9 篇、及格 1 篇、不及格 2 篇。问题三已改为基于问题一短板诊断和问题二关键特征权重的附件 3 论文优化模型。
+
+进一步评估后，发现 KMeans 的“优秀”簇只表示样本内相对最高层，不能直接等同于绝对语义上的优秀。项目新增等级语义校准层，保留 `S_p1_final` 分数和排序，仅校准最终等级解释。当前附件 1 语义校准最终分布为：优秀 3 篇、良好 6 篇、中等 9 篇、及格 8 篇、不及格 4 篇；`semantic_final_score` 与 `S_p1_final` 完全一致，Spearman 相关为 1.0000。
 
 # 数学建模论文智能评估系统与多智能体优化方法
 
@@ -65,9 +73,14 @@ python scripts\09_run_all.py
 - `outputs/tables/attachment3_corrected_revision_plan.csv`
 - `outputs/tables/validity_features.csv`
 - `outputs/tables/corrected_scores.csv`
+- `outputs/tables/attachment1_problem1_semantic_final_grades.csv`
+- `outputs/tables/problem1_semantic_calibration_candidates.csv`
+- `outputs/tables/problem1_semantic_grade_centers.csv`
 - `reports/SCORING_FAILURE_AUDIT.md`
 - `reports/CORRECTED_SCORING_MODEL.md`
 - `reports/FINAL_CORRECTED_MODEL_AUDIT.md`
+- `reports/PROBLEM1_SEMANTIC_GRADE_CALIBRATION.md`
+- `reports/FINAL_SEMANTIC_GRADE_AUDIT.md`
 - `reports/PAPER_DRAFT.md`
 - `reports/PAPER_DRAFT_CORRECTED_MODEL.md`
 - `paper/main.md`
@@ -90,6 +103,7 @@ python scripts\09_run_all.py
 - `AIRisk`：AI 生成痕迹风险分。
 - `AgentOpt`：网格搜索、遗传算法、模拟退火三算法权重优化。
 - `CorrectedScore`：证据链完整性、公式图表有效性、结论可追溯性和反堆砌门控驱动的修正评分模型。
+- `SemanticGradeCalibrator`：问题一等级语义校准层，解决 KMeans 相对簇名与绝对等级语义不一致的问题。
 
 ## 修正评分模型
 

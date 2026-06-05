@@ -9,6 +9,9 @@ python scripts\30_problem1_final_score.py
 python scripts\31_audit_problem1_distribution.py
 python scripts\32_generate_problem1_final_figures.py
 python scripts\29_problem3_linkage_q1_q2.py
+python scripts\35_problem1_semantic_grade_calibration.py
+python scripts\36_audit_semantic_grade_calibration.py
+python scripts\37_generate_semantic_grade_figures.py
 python scripts\33_final_problem1_audit.py
 python scripts\34_final_q1_q2_q3_linkage_audit.py
 ```
@@ -18,6 +21,9 @@ python scripts\34_final_q1_q2_q3_linkage_audit.py
 - `outputs/tables/problem1_final_scores.csv`
 - `outputs/tables/attachment1_problem1_final_grades.csv`
 - `outputs/tables/problem1_grade_methods_comparison.csv`
+- `outputs/tables/attachment1_problem1_semantic_final_grades.csv`
+- `outputs/tables/problem1_semantic_calibration_candidates.csv`
+- `outputs/tables/problem1_semantic_grade_centers.csv`
 - `outputs/tables/problem2_key_feature_weights.csv`
 - `outputs/tables/attachment3_gap_matrix.csv`
 - `outputs/tables/attachment3_revision_gain_from_q1_q2.csv`
@@ -25,8 +31,14 @@ python scripts\34_final_q1_q2_q3_linkage_audit.py
 - `outputs/figures/problem1_grade_distribution_comparison.png`
 - `outputs/figures/problem1_cluster_grade_distribution.png`
 - `outputs/figures/problem1_score_rank_comparison.png`
+- `outputs/figures/problem1_semantic_grade_distribution.png`
+- `outputs/figures/problem1_semantic_score_comparison.png`
+- `outputs/figures/problem1_grade_centers_comparison.png`
+- `outputs/figures/problem1_calibration_method_comparison.png`
 
 说明：`problem2_key_feature_weights.csv` 来自弱监督质量分相关性，不代表专家评分因果结论；`AIRisk` 仅为表达风险提示，不作为违规判定；附件 3 的中等质量先验仅用于校准和展示，不作为训练标签。
+
+等级语义校准说明：`cluster_grade` 保留为样本内相对分层，不直接作为绝对语义等级；最终推荐使用 `semantic_final_grade`。语义校准不改变 `S_p1_final` 分数和排序，只修正 KMeans 最高簇语义偏宽的问题。
 
 # 可复现性说明
 

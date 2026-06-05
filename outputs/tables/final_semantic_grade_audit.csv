@@ -1,0 +1,17 @@
+﻿check_item,status,detail
+outputs/tables/problem1_semantic_calibration_candidates.csv,PASS,exists
+outputs/tables/attachment1_problem1_semantic_final_grades.csv,PASS,exists
+outputs/tables/problem1_semantic_grade_comparison.csv,PASS,exists
+outputs/tables/problem1_semantic_grade_centers.csv,PASS,exists
+reports/PROBLEM1_SEMANTIC_GRADE_CALIBRATION.md,PASS,exists
+是否优秀数量在 3-5,PASS,"{'优秀': 3, '良好': 6, '中等': 9, '及格': 8, '不及格': 4}"
+是否不及格数量在 2-4,PASS,"{'优秀': 3, '良好': 6, '中等': 9, '及格': 8, '不及格': 4}"
+是否及格数量不少于 3,PASS,"{'优秀': 3, '良好': 6, '中等': 9, '及格': 8, '不及格': 4}"
+是否优秀中心不低于 83,PASS,excellent_center=84.7700
+semantic_final_score 与 S_p1_final Spearman >= 0.95,PASS,Spearman=1.0000
+平均分数变化小于 5,PASS,mean_abs_change=0.0000
+最大分数变化小于 10,PASS,max_abs_change=0.0000
+没有使用附件 3 prior_conflict_flag,PASS,[0]
+a3_3-3 在 corrected model 中仍不为优秀,PASS,"corrected_grade=中等, score=74.43"
+没有把分位数分级伪装成奖项比例,PASS,paper semantic section checked
+论文解释 KMeans 的优秀不等于绝对优秀,PASS,paper semantic section checked

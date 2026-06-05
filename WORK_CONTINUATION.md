@@ -1,5 +1,56 @@
 ---
 
+## 2026-06-05 小范围调整：问题一等级语义校准
+
+### 任务链逻辑评估
+
+本轮评估认为，任务链提出的核心问题成立：`S_p1_final` 的 KMeans 聚类分级属于样本内相对分层，如果直接把最高簇命名为“优秀”，会把“相对最高”误写成“绝对优秀”。原聚类结果为优秀 7 篇、良好 11 篇、中等 9 篇、及格 1 篇、不及格 2 篇，其中优秀簇中心偏低，存在等级语义偏宽风险。
+
+同时，任务链中需要控制的逻辑点包括：分布约束只能作为语义稳定性约束，不能伪装成评奖比例；附件 3 的 `prior_conflict_flag` 不能参与附件 1 分级；校准层必须尽量保持 `S_p1_final` 的排序一致，不能为了分布好看而重写分数。
+
+### 本轮小范围调整
+
+新增问题一等级语义校准层：
+
+- `src/paper_eval/semantic_calibrator.py`
+- `scripts/35_problem1_semantic_grade_calibration.py`
+- `scripts/36_audit_semantic_grade_calibration.py`
+- `scripts/37_generate_semantic_grade_figures.py`
+
+新增输出：
+
+- `outputs/tables/problem1_semantic_calibration_candidates.csv`
+- `outputs/tables/attachment1_problem1_semantic_final_grades.csv`
+- `outputs/tables/problem1_semantic_grade_comparison.csv`
+- `outputs/tables/problem1_semantic_grade_centers.csv`
+- `reports/PROBLEM1_SEMANTIC_GRADE_CALIBRATION.md`
+- `reports/FINAL_SEMANTIC_GRADE_AUDIT.md`
+- `outputs/figures/problem1_semantic_grade_distribution.png`
+- `outputs/figures/problem1_semantic_score_comparison.png`
+- `outputs/figures/problem1_grade_centers_comparison.png`
+- `outputs/figures/problem1_calibration_method_comparison.png`
+
+最终选择 `C_quantile_threshold_hybrid(counts=(3, 6, 9, 8, 4))`。该方法不改变 `S_p1_final` 分数，只调整最终语义等级，`semantic_final_score` 与 `S_p1_final` 的 Spearman 相关为 1.0000，平均分数变化和最大分数变化均为 0。
+
+### 当前语义最终分布
+
+- 优秀：3 篇，中心 84.77
+- 良好：6 篇，中心 77.65
+- 中等：9 篇，中心 70.64
+- 及格：8 篇，中心 59.57
+- 不及格：4 篇，中心 39.24
+
+`a3_3-3` 仍保留 corrected model 的 74.43 分、中等结论，没有被语义校准层重新评为优秀。附件 1 语义校准未使用附件 3 先验冲突标记。
+
+### 后续人工需要重点检查
+
+- `outputs/tables/attachment1_problem1_semantic_final_grades.csv`
+- `outputs/tables/problem1_semantic_calibration_candidates.csv`
+- `outputs/tables/problem1_semantic_grade_centers.csv`
+- `reports/PROBLEM1_SEMANTIC_GRADE_CALIBRATION.md`
+- `reports/PAPER_DRAFT_CORRECTED_MODEL.md` 中“等级语义校准与最终分级确定”小节
+- `paper/main_corrected_model.docx`
+
 ## 2026-06-05 本轮任务链完善：问题一主评分与问题三继承关系
 
 ### 本轮解决的问题

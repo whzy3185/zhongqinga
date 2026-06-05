@@ -1,0 +1,5 @@
+﻿method,excellent_count,good_count,medium_count,pass_count,fail_count,excellent_center,good_center,medium_center,pass_center,fail_center,spearman_with_p1_final,mean_abs_score_change,max_abs_score_change,distribution_penalty,semantic_penalty,rank_penalty,change_penalty,total_objective,selected
+"C_quantile_threshold_hybrid(counts=(3, 6, 9, 8, 4))",3,6,9,8,4,84.77,77.65,70.6389,59.57,39.2375,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True
+"B_score_semantic_grid(a=1.050,b=0.0,c=0.0,d=0.0)",4,9,7,7,3,88.0766,78.7022,70.497,61.122,35.6615,1.0,3.3158,4.3015,0.0,0.0,0.0,0.0,0.0,False
+A_constrained_cluster,4,8,13,3,2,83.8825,73.5375,64.9315,54.7167,28.69,1.0,0.0,0.0,0.1818,0.3629,0.0,0.0,0.172494,False
+D_jenks_natural_breaks_with_semantic_caps,4,8,13,3,2,83.8825,73.5375,64.9315,54.7167,28.69,1.0,0.0,0.0,0.1818,0.3629,0.0,0.0,0.172494,False

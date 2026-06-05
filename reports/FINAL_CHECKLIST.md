@@ -16,6 +16,14 @@
 - [x] 论文问题三已改为“基于问题一和问题二的论文优化模型”。
 - [x] 论文中已声明 AIRisk 不是违规判定，附件 3 是中等先验校准样本。
 - [x] 已生成 `reports/FINAL_PROBLEM1_AUDIT.md` 与 `reports/FINAL_Q1_Q2_Q3_LINKAGE_AUDIT.md`。
+- [x] 已评估 KMeans 分级的等级语义风险：聚类“优秀”只代表样本内相对最高簇，不直接等同于绝对优秀。
+- [x] 已新增问题一等级语义校准层，并生成 `reports/PROBLEM1_SEMANTIC_GRADE_CALIBRATION.md`。
+- [x] 已生成语义最终分级表 `outputs/tables/attachment1_problem1_semantic_final_grades.csv`。
+- [x] 已生成语义校准审计 `reports/FINAL_SEMANTIC_GRADE_AUDIT.md`，16 项检查均为 `PASS`。
+- [x] 语义校准未改变 `S_p1_final` 分数和排序，Spearman 相关为 1.0000。
+- [x] 语义校准后的最终等级分布为：优秀 3 篇、良好 6 篇、中等 9 篇、及格 8 篇、不及格 4 篇。
+- [x] 附件 1 语义校准未使用附件 3 的 `prior_conflict_flag`。
+- [x] `a3_3-3` 在 corrected model 中仍为 74.43 分、中等，未被重新评为优秀。
 
 # 最终检查清单
 

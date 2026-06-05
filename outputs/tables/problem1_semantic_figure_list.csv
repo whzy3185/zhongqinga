@@ -1,0 +1,5 @@
+﻿figure,description
+problem1_semantic_grade_distribution.png,语义校准后附件 1 最终等级分布。
+problem1_semantic_score_comparison.png,S_p1_final 与 semantic_final_score 的逐篇对比。
+problem1_grade_centers_comparison.png,语义校准前后等级中心对比。
+problem1_calibration_method_comparison.png,候选校准方法目标函数比较。
