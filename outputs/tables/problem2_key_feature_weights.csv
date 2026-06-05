@@ -1,0 +1,9 @@
+﻿feature,spearman,abs_spearman,p_value,bootstrap_selected_times,bootstrap_mean_spearman,normalized_weight,mapped_dimension,dimension_key,interpretation
+model_keyword_count,0.8303,0.8303,0.0029,140,0.8222,0.1573,方法合理性,method_gap,模型术语与建模表达较集中，应转化为模型选择依据和变量-约束解释。
+algorithm_keyword_count,0.7416,0.7416,0.0141,109,0.7918,0.1405,方法合理性,method_gap,算法线索与求解过程相关，应补充步骤、输入输出和复杂度说明。
+has_modeling,0.7107,0.7107,0.0212,103,0.7533,0.1346,方法合理性,method_gap,模型建立章节是质量基础，应强化假设、变量、目标和约束的闭环。
+innovation_keyword_count,0.6565,0.6565,0.0392,76,0.734,0.1244,创新与推广,innovation_gap,创新线索应落实为改进模型、对比实验或推广价值说明。
+result_keyword_count,0.6364,0.6364,0.0479,70,0.7494,0.1206,结果支撑,evidence_gap,结果关键词应对应具体数值、图表和结论支撑。
+section_count,0.5771,0.5771,0.0806,54,0.7452,0.1093,结构完整性,structure_gap,章节数量反映结构覆盖，但应服务于问题-模型-求解-结论链。
+numeric_result_density,0.5636,0.5636,0.0897,58,0.733,0.1068,结果支撑,evidence_gap,数值结果密度反映结果可检验性，应提升结论可追溯性。
+sensitivity_keyword_count,0.5625,0.5625,0.0905,62,0.7525,0.1066,结果支撑,evidence_gap,灵敏度分析线索应转化为参数扰动和稳定性结论。

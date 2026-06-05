@@ -108,7 +108,9 @@ def add_figures(selection, figure_no: int, placements: list[tuple[str, str]]) ->
 def build_word_report() -> tuple[Path, Path | None]:
     import win32com.client as win32
 
-    md_path = project_path("paper", "main.md")
+    md_path = project_path("paper", "main_corrected_model.md")
+    if not md_path.exists():
+        md_path = project_path("paper", "main.md")
     docx_path = project_path("paper", "main_with_figures.docx")
     pdf_path = project_path("paper", "main_with_figures.pdf")
     text = md_path.read_text(encoding="utf-8")

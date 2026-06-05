@@ -1,0 +1,5 @@
+﻿figure,description
+problem1_raw_corrected_final_scores.png,展示 raw_score、corrected_score 与 S_p1_final 的逐篇对比。
+problem1_grade_distribution_comparison.png,展示 raw、corrected、final 三种评分口径的等级分布差异。
+problem1_cluster_grade_distribution.png,展示 KMeans 聚类后的问题一最终分级分布。
+problem1_score_rank_comparison.png,展示 S_p1_final 对 raw_score 排序的保留与有效性校正。

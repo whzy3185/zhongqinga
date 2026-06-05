@@ -1,3 +1,22 @@
+---
+
+## 2026-06-05 问题一与问题三补充检查
+
+- [x] 新增 `S_p1_final` 作为附件 1 问题一最终主评分。
+- [x] 保留 `raw_score` 作为数量型 baseline。
+- [x] 保留 `corrected_score` 作为误判修正模型。
+- [x] 附件 1 未使用附件 3 的 `prior_conflict_flag`。
+- [x] 已输出固定阈值、分位数、KMeans 聚类三种分级方法对比。
+- [x] 最终分级不存在“优秀为 0”的问题。
+- [x] 已生成问题一分布审计 `reports/PROBLEM1_DISTRIBUTION_AUDIT.md`。
+- [x] 已生成问题二关键特征权重 `outputs/tables/problem2_key_feature_weights.csv`。
+- [x] 已生成附件 3 短板矩阵 `outputs/tables/attachment3_gap_matrix.csv`。
+- [x] 已生成附件 3 基于 Q1/Q2 的修改收益预测 `outputs/tables/attachment3_revision_gain_from_q1_q2.csv`。
+- [x] 论文中已说明 `raw_score` 偏宽、`corrected_score` 偏严、`S_p1_final` 为问题一主评分。
+- [x] 论文问题三已改为“基于问题一和问题二的论文优化模型”。
+- [x] 论文中已声明 AIRisk 不是违规判定，附件 3 是中等先验校准样本。
+- [x] 已生成 `reports/FINAL_PROBLEM1_AUDIT.md` 与 `reports/FINAL_Q1_Q2_Q3_LINKAGE_AUDIT.md`。
+
 # 最终检查清单
 
 ## A. 工程完整性
@@ -26,6 +45,9 @@
 - [x] 权重优化包含网格搜索、遗传算法和模拟退火。
 - [x] 机器学习基线使用弱监督标签，并在报告中说明样本限制。
 - [x] AIRisk 仅作为风险提示，不作为违规判定。
+- [x] 已保留旧规则评分作为 baseline。
+- [x] 已新增 corrected scoring model，使用有效性门控和反堆砌门控修正数量型指标虚高。
+- [x] `a3_3-3` 原始 89.94 分优秀误判已记录，并在修正模型中降为中等。
 
 ## D. 论文质量
 
@@ -33,10 +55,12 @@
 - [x] 论文引用真实输出表格和图表。
 - [x] 已插入 AI 工具使用详情说明。
 - [x] 已生成 Word、PDF 和支撑材料 zip。
+- [x] 已生成修正模型版论文 `reports/PAPER_DRAFT_CORRECTED_MODEL.md` 和 `paper/main_corrected_model.docx`。
 
 ## E. 人工只需处理
 
 - [ ] 套用竞赛 Word 模板。
+- [ ] 将修正模型章节合并为最终主论文版本。
 - [ ] 调整页眉页脚和目录。
 - [ ] 微调图表编号、分页和题注。
 - [ ] 按真实队伍编号重命名提交文件。

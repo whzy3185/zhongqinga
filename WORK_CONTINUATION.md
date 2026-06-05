@@ -1,3 +1,96 @@
+---
+
+## 2026-06-05 本轮任务链完善：问题一主评分与问题三继承关系
+
+### 本轮解决的问题
+
+1. 修复了问题一评分口径不稳定的问题：`raw_score` 偏宽，容易奖励公式数量、图表数量、关键词数量；`corrected_score` 偏严，直接用于附件 1 时会导致优秀样本为 0。
+2. 新增 `S_p1_final` 作为问题一主评分，保留 `raw_score` 的排序信息，同时加入温和有效性门控与反堆砌惩罚。
+3. 强化了问题三与问题一、问题二的继承关系：问题三不再独立写成 AI 痕迹检测，而是基于问题一短板诊断和问题二关键特征权重生成修改优先级与提分预测。
+
+### 三种分数的区别
+
+- `raw_score`：旧规则 baseline，偏重形式完整性，适合做可解释基线，但会过度奖励数量型指标。
+- `corrected_score`：证据链与有效性强修正模型，适合解释 `a3_3-3` 原始 89.94 分、优秀的误判冲突，但直接用于附件 1 会偏严。
+- `S_p1_final`：问题一最终主评分，公式为 `S_raw × (0.82 + 0.18G_valid) - P_p1`，只做温和校准；附件 1 中不使用 `prior_conflict_flag`。
+
+### 问题一最终分级分布
+
+`outputs/tables/attachment1_problem1_final_grades.csv` 中最终聚类分布为：
+
+- 优秀：7 篇
+- 良好：11 篇
+- 中等：9 篇
+- 及格：1 篇
+- 不及格：2 篇
+
+对照输出：
+
+- `outputs/tables/problem1_final_scores.csv`
+- `outputs/tables/problem1_grade_methods_comparison.csv`
+- `outputs/tables/problem1_score_comparison.csv`
+- `outputs/tables/problem1_grade_transition.csv`
+- `reports/PROBLEM1_FINAL_SCORING_MODEL.md`
+- `reports/PROBLEM1_DISTRIBUTION_AUDIT.md`
+
+### 问题三如何使用问题一结果
+
+问题三读取问题一的维度分、`S_p1_final`、corrected score、有效性门控和证据链短板。附件 3 的短板矩阵输出到：
+
+- `outputs/tables/attachment3_gap_matrix.csv`
+
+其中高质量目标组取附件 1 最终等级为“良好及以上”的论文，计算目标维度均值，再对 3-1、3-2、3-3 形成结构、逻辑、方法、证据、表达、创新六类 gap。
+
+### 问题三如何使用问题二结果
+
+问题二关键特征权重输出到：
+
+- `outputs/tables/problem2_key_feature_weights.csv`
+
+当前选择 8 个关键特征：`model_keyword_count`、`algorithm_keyword_count`、`has_modeling`、`innovation_keyword_count`、`result_keyword_count`、`section_count`、`numeric_result_density`、`sensitivity_keyword_count`。权重来自弱监督质量分下的 Spearman 相关和 Bootstrap 稳定性，不解释为专家评分因果结论。
+
+### 附件 3 主要短板、修改优先级和预测提升
+
+结果输出到：
+
+- `outputs/tables/attachment3_revision_gain_from_q1_q2.csv`
+- `reports/PROBLEM3_LINKAGE_WITH_Q1_Q2.md`
+- `reports/ATTACHMENT3_Q1_Q2_BASED_REVISION.md`
+
+当前预测摘要：
+
+- 3-1：主要短板为结构完整性，次要短板为逻辑一致性；优先补充章节承接、符号说明、假设-变量-约束对应表；预测提升约 8.01 分，优化后约 67.27 分，中等。
+- 3-2：主要短板为结构完整性，次要短板为逻辑一致性，同时 AIRisk 较高；优先补充假设解释、模型链条和结果支撑，并规范 AI 使用披露；预测提升约 5.06 分，优化后约 65.30 分，中等。
+- 3-3：主要短板为结果支撑，次要短板为表达规范；baseline 曾误判为 89.94 分、优秀，corrected model 修正为 74.43 分、中等；修改重点不是增加公式或图表，而是提高公式解释有效率、结论可追溯性和 AI 使用披露规范性；预测提升约 2.40 分，优化后约 76.83 分，良好。
+
+### 论文与一键脚本
+
+已更新：
+
+- `reports/PAPER_DRAFT_CORRECTED_MODEL.md`
+- `paper/main_corrected_model.md`
+- `paper/main_corrected_model.docx`
+
+后续运行：
+
+```powershell
+python scripts\30_problem1_final_score.py
+python scripts\31_audit_problem1_distribution.py
+python scripts\32_generate_problem1_final_figures.py
+python scripts\29_problem3_linkage_q1_q2.py
+python scripts\33_final_problem1_audit.py
+python scripts\34_final_q1_q2_q3_linkage_audit.py
+```
+
+### 人工需要重点检查
+
+- `outputs/tables/attachment1_problem1_final_grades.csv`
+- `outputs/tables/problem1_grade_methods_comparison.csv`
+- `outputs/tables/attachment3_gap_matrix.csv`
+- `outputs/tables/attachment3_revision_gain_from_q1_q2.csv`
+- `reports/PAPER_DRAFT_CORRECTED_MODEL.md`
+- `paper/main_corrected_model.docx`
+
 # WORK_CONTINUATION
 
 ## 当前状态

@@ -1,0 +1,7 @@
+﻿method,优秀,良好,中等,及格,不及格
+raw_grade,6,12,4,5,3
+corrected_grade,0,4,11,8,7
+p1_fixed_threshold,1,7,10,9,3
+p1_quantile,5,7,9,6,3
+p1_cluster,7,11,9,1,2
+final_grade,7,11,9,1,2

@@ -38,6 +38,10 @@ def contains(path: Path, *patterns: str) -> bool:
     return all(p in text for p in patterns)
 
 
+def contains_any_group(path: Path, groups: list[tuple[str, ...]]) -> bool:
+    return any(contains(path, *group) for group in groups)
+
+
 def main() -> None:
     logger = setup_logging("final_corrected_audit", ROOT / "outputs/logs/28_final_corrected_audit.log")
     rows: list[dict[str, str]] = []
@@ -81,7 +85,13 @@ def main() -> None:
     rows.append(
         row(
             "paper critiques quantity indicators",
-            contains(paper, "数量型评分模型的局限性", "图表数量、关键词数量不能客观代表论文质量"),
+            contains_any_group(
+                paper,
+                [
+                    ("数量型评分模型的局限性", "图表数量、关键词数量不能客观代表论文质量"),
+                    ("raw_score", "公式数量", "图表数量", "关键词数量", "不能直接作为最终质量模型"),
+                ],
+            ),
             str(paper),
         )
     )
@@ -111,7 +121,13 @@ def main() -> None:
     rows.append(
         row(
             "attachment3 as prior calibration sample",
-            contains(paper, "校准样本", "附件 3 已由题面给定为中等质量论文"),
+            contains_any_group(
+                paper,
+                [
+                    ("校准样本", "附件 3 已由题面给定为中等质量论文"),
+                    ("附件 3", "中等质量论文", "校准样本", "不是训练标签"),
+                ],
+            ),
             "attachment3 prior statement present",
         )
     )

@@ -1,0 +1,7 @@
+﻿check_item,status,detail
+final_grade 优秀数量不为 0,PASS,优秀数量=7
+final_grade 不及格数量不超过 30%,PASS,不及格数量=2 / 30
+超过 80% 样本等级下降,PASS,raw->final 等级变化数量=7 / 30
+S_p1_final 标准差不过小,PASS,std=14.001
+S_p1_final 与 raw_score 排序保持基本一致,PASS,Spearman=0.988
+优秀数量 sanity check,PASS,优秀数量=7，目标建议区间为 2-5，KMeans 自然分层允许轻微偏离

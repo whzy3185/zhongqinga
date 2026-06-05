@@ -1,3 +1,42 @@
+---
+
+## 2026-06-05 补充：问题一最终主评分与问题三继承模型
+
+本轮新增 `S_p1_final` 作为附件 1 问题一最终主评分。它不是直接使用偏宽的 `raw_score`，也不是直接使用偏严的 `corrected_score`，而是在 `raw_score` 基础上加入温和有效性门控：
+
+```text
+S_p1_final = clip(S_raw * (0.82 + 0.18G_valid) - P_p1, 0, 100)
+```
+
+新增关键输出：
+
+- `outputs/tables/problem1_final_scores.csv`
+- `outputs/tables/attachment1_problem1_final_grades.csv`
+- `outputs/tables/problem1_grade_methods_comparison.csv`
+- `outputs/tables/problem1_grade_transition.csv`
+- `outputs/tables/problem2_key_feature_weights.csv`
+- `outputs/tables/attachment3_gap_matrix.csv`
+- `outputs/tables/attachment3_revision_gain_from_q1_q2.csv`
+- `reports/PROBLEM1_FINAL_SCORING_MODEL.md`
+- `reports/PROBLEM1_DISTRIBUTION_AUDIT.md`
+- `reports/PROBLEM3_LINKAGE_WITH_Q1_Q2.md`
+- `reports/ATTACHMENT3_Q1_Q2_BASED_REVISION.md`
+- `reports/FINAL_PROBLEM1_AUDIT.md`
+- `reports/FINAL_Q1_Q2_Q3_LINKAGE_AUDIT.md`
+
+新增流程脚本：
+
+```powershell
+python scripts\30_problem1_final_score.py
+python scripts\31_audit_problem1_distribution.py
+python scripts\32_generate_problem1_final_figures.py
+python scripts\29_problem3_linkage_q1_q2.py
+python scripts\33_final_problem1_audit.py
+python scripts\34_final_q1_q2_q3_linkage_audit.py
+```
+
+当前附件 1 `S_p1_final` 聚类最终分布为：优秀 7 篇、良好 11 篇、中等 9 篇、及格 1 篇、不及格 2 篇。问题三已改为基于问题一短板诊断和问题二关键特征权重的附件 3 论文优化模型。
+
 # 数学建模论文智能评估系统与多智能体优化方法
 
 本工程面向 2026 年中青杯 A 题，按题面三问组织：
@@ -17,13 +56,23 @@ python scripts\09_run_all.py
 
 - `outputs/tables/features.csv`
 - `outputs/tables/attachment1_quality_grades.csv`
+- `outputs/tables/attachment1_corrected_quality_grades.csv`
 - `outputs/tables/attachment2_feature_quality_relation.csv`
 - `outputs/tables/attachment2_prediction_stability.csv`
 - `outputs/tables/agent_scores.csv`
 - `outputs/tables/optimized_weights.csv`
 - `outputs/tables/attachment3_revision_plan.csv`
+- `outputs/tables/attachment3_corrected_revision_plan.csv`
+- `outputs/tables/validity_features.csv`
+- `outputs/tables/corrected_scores.csv`
+- `reports/SCORING_FAILURE_AUDIT.md`
+- `reports/CORRECTED_SCORING_MODEL.md`
+- `reports/FINAL_CORRECTED_MODEL_AUDIT.md`
 - `reports/PAPER_DRAFT.md`
+- `reports/PAPER_DRAFT_CORRECTED_MODEL.md`
 - `paper/main.md`
+- `paper/main_corrected_model.md`
+- `paper/main_corrected_model.docx`
 - `paper/main.docx`
 - `paper/main.tex`
 - `paper/main_with_figures.docx`
@@ -40,6 +89,22 @@ python scripts\09_run_all.py
 - `LCRI`：逻辑断裂指数。
 - `AIRisk`：AI 生成痕迹风险分。
 - `AgentOpt`：网格搜索、遗传算法、模拟退火三算法权重优化。
+- `CorrectedScore`：证据链完整性、公式图表有效性、结论可追溯性和反堆砌门控驱动的修正评分模型。
+
+## 修正评分模型
+
+旧 `rule_scores.csv` 和 `agent_scores.csv` 保留为 baseline。当前论文主模型推荐使用 corrected scoring chain：
+
+```powershell
+python scripts\23_audit_scoring_failure.py
+python scripts\24_build_validity_features.py
+python scripts\25_corrected_score.py
+python scripts\26_generate_corrected_figures.py
+python scripts\27_generate_corrected_modeling_paper.py
+python scripts\28_final_corrected_audit.py
+```
+
+该链路解决了附件 3 `3-3.pdf` 被原始规则模型评为 89.94 分、优秀等级的问题。修正模型保留原始误判记录，并将 `3-3.pdf` 修正为 74.43 分、中等等级，用于说明数量型指标不能直接代表论文质量。
 
 ## 可复现性
 

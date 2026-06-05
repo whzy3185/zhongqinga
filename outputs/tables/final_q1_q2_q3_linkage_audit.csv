@@ -1,0 +1,16 @@
+﻿check_item,status,detail
+reports/PROBLEM3_LINKAGE_WITH_Q1_Q2.md,PASS,exists
+reports/ATTACHMENT3_Q1_Q2_BASED_REVISION.md,PASS,exists
+outputs/tables/problem2_key_feature_weights.csv,PASS,exists
+outputs/tables/attachment3_gap_matrix.csv,PASS,exists
+outputs/tables/attachment3_revision_gain_from_q1_q2.csv,PASS,exists
+问题三章节明确引用问题一评价模型,PASS,paper text checked
+问题三章节明确引用问题二关键特征权重,PASS,paper text checked
+问题三不是孤立 AI 检测,PASS,paper text checked
+声明 AIRisk 不是违规判定,PASS,paper text checked
+声明附件 3 是中等先验校准样本,PASS,paper text checked
+给出 3-1、3-2、3-3 逐篇修改优先级,PASS,paper text checked
+问题二关键特征数量为 5-8 个,PASS,count=8
+附件 3 短板矩阵覆盖 3 篇论文,PASS,"['a3_3-1', 'a3_3-2', 'a3_3-3']"
+附件 3 收益预测覆盖 3 篇论文,PASS,"{'a3_3-1': 8, 'a3_3-2': 8, 'a3_3-3': 8}"
+3-3 修改建议强调非数量堆砌,PASS,check 3-3 revision action
