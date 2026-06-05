@@ -1,0 +1,4 @@
+﻿model,cv,mae,rmse,spearman,sample_size,label_type
+Ridge,KFold,7.6233968245398875,9.664226523834673,0.7955300513440048,43,weak_rule_score
+RandomForestRegressor,KFold,5.95603010643533,7.54034836255321,0.8071579583207491,43,weak_rule_score
+GradientBoostingRegressor,KFold,5.479152704096903,6.909617201517205,0.7512836001208095,43,weak_rule_score

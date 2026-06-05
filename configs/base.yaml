@@ -1,0 +1,16 @@
+seed: 20260604
+project_name: A_paper_eval_system
+source_root: "D:/zhongqingA/source_unpack/A题：数学建模论文智能评估系统与多智能体优化方法"
+grade_bins:
+  excellent: [85, 100]
+  good: [75, 84.999]
+  medium: [65, 74.999]
+  pass: [55, 64.999]
+  fail: [0, 54.999]
+attachments:
+  attachment1: "附件1"
+  attachment2: "附件2"
+  attachment3: "附件3"
+ocr_candidates:
+  - "附件1/25.pdf"
+  - "附件2/2-8.pdf"

@@ -1,0 +1,57 @@
+dimensions:
+  structure:
+    name: 结构与格式完整性
+    weight: 0.18
+    subitems:
+      abstract: 摘要完整
+      keywords: 关键词存在
+      assumptions: 模型假设存在
+      symbols: 符号说明存在
+      model: 模型建立存在
+      solution: 模型求解存在
+      results: 结果分析存在
+      references: 参考文献规范
+  logic:
+    name: 逻辑严密性
+    weight: 0.18
+    subitems:
+      connectors: 逻辑连接词密度
+      problem_model_result: 问题-模型-结果链路
+      order: 章节顺序合理
+      conclusion_backreference: 结论回指
+  method:
+    name: 方法合理性与公式推导
+    weight: 0.24
+    subitems:
+      variable_definition: 变量定义
+      formula_density: 公式密度
+      objective_constraint: 目标函数或约束条件
+      model_choice: 模型选择解释
+      derivation: 公式推导完整性
+  evidence:
+    name: 求解实验与结果可信度
+    weight: 0.22
+    subitems:
+      algorithms: 算法步骤
+      tables: 结果表格
+      figures: 图形可视化
+      error_analysis: 误差分析
+      sensitivity: 灵敏度分析
+      comparison: 对比实验
+  expression:
+    name: 表达规范与诚信风险
+    weight: 0.10
+    subitems:
+      figure_table_numbering: 图表编号规范
+      formula_numbering: 公式编号规范
+      reference_format: 参考文献格式
+      ai_statement: AI 使用声明或风险识别
+      redundancy: 语言冗余度
+  innovation:
+    name: 创新性与推广价值
+    weight: 0.08
+    subitems:
+      improved_model: 改进模型
+      multi_method: 多方法对比
+      practical_interpretation: 实际解释
+      extensibility: 推广价值

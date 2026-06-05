@@ -1,0 +1,14 @@
+agents:
+  - StructureAgent
+  - LogicAgent
+  - MethodAgent
+  - EvidenceAgent
+  - IntegrityAgent
+disagreement_threshold: 28
+confidence_floor: 0.35
+initial_weights:
+  StructureAgent: 0.18
+  LogicAgent: 0.18
+  MethodAgent: 0.24
+  EvidenceAgent: 0.22
+  IntegrityAgent: 0.18

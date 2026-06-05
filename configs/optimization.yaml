@@ -1,0 +1,14 @@
+seed: 20260604
+min_weight: 0.05
+max_weight: 0.45
+bootstrap_rounds: 80
+ga:
+  population: 36
+  generations: 60
+  mutation_scale: 0.08
+simulated_annealing:
+  iterations: 500
+  initial_temp: 1.0
+  cooling: 0.985
+grid:
+  step: 0.05

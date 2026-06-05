@@ -1,0 +1,44 @@
+﻿paper_id,agent_std,agent_max_gap,needs_review,reason,suggestion,adjustment
+a1_01,14.26,38.2,True,IntegrityAgent 给出最高分 90.7，StructureAgent 给出最低分 52.5。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_02,19.24,50.75,True,MethodAgent 给出最高分 87.0，StructureAgent 给出最低分 36.25。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_03,15.64,47.02,True,MethodAgent 给出最高分 90.0，IntegrityAgent 给出最低分 42.98。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_04,14.55,39.62,True,LogicAgent 给出最高分 80.0，StructureAgent 给出最低分 40.38。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_05,19.25,47.12,True,EvidenceAgent 给出最高分 91.5，StructureAgent 给出最低分 44.38。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_06,13.94,34.86,True,MethodAgent 给出最高分 92.06，IntegrityAgent 给出最低分 57.2。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_07,10.1,29.38,True,MethodAgent 给出最高分 90.0，StructureAgent 给出最低分 60.62。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_08,16.93,49.62,True,MethodAgent 给出最高分 94.0，StructureAgent 给出最低分 44.38。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_09,17.97,45.15,True,MethodAgent 给出最高分 87.0，IntegrityAgent 给出最低分 41.85。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_10,9.74,25.35,False,分歧未超过阈值,无需额外复核,0
+a1_11,8.6,22.56,False,分歧未超过阈值,无需额外复核,0
+a1_12,16.41,46.32,True,MethodAgent 给出最高分 74.44，StructureAgent 给出最低分 28.12。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_13,17.63,50.62,True,LogicAgent 给出最高分 95.0，StructureAgent 给出最低分 44.38。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_14,20.71,50.62,True,LogicAgent 给出最高分 95.0，StructureAgent 给出最低分 44.38。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_15,15.19,43.95,True,MethodAgent 给出最高分 62.22，IntegrityAgent 给出最低分 18.27。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_16,17.25,39.24,True,LogicAgent 给出最高分 99.31，StructureAgent 给出最低分 60.07。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_17,9.51,24.58,False,分歧未超过阈值,无需额外复核,0
+a1_18,12.1,32.12,True,LogicAgent 给出最高分 90.0，EvidenceAgent 给出最低分 57.88。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_19,9.43,25.39,False,分歧未超过阈值,无需额外复核,0
+a1_20,14.78,39.38,True,MethodAgent 给出最高分 100.0，StructureAgent 给出最低分 60.62。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_21,15.62,41.67,True,MethodAgent 给出最高分 61.67，StructureAgent 给出最低分 20.0。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_22,11.85,27.87,False,分歧未超过阈值,无需额外复核,0
+a1_23,25.84,72.04,True,MethodAgent 给出最高分 100.0，IntegrityAgent 给出最低分 27.96。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_24,13.51,39.47,True,MethodAgent 给出最高分 100.0，IntegrityAgent 给出最低分 60.53。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_25,9.18,24.11,False,分歧未超过阈值,无需额外复核,0
+a1_26,22.33,55.62,True,EvidenceAgent 给出最高分 100.0，StructureAgent 给出最低分 44.38。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_27,15.14,39.38,True,MethodAgent 给出最高分 100.0，StructureAgent 给出最低分 60.62。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_28,15.09,34.85,True,EvidenceAgent 给出最高分 100.0，IntegrityAgent 给出最低分 65.15。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_29,11.46,35.22,True,MethodAgent 给出最高分 100.0，IntegrityAgent 给出最低分 64.78。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a1_30,12.32,37.5,True,MethodAgent 给出最高分 90.0，StructureAgent 给出最低分 52.5。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-1,18.44,48.93,True,EvidenceAgent 给出最高分 100.0，StructureAgent 给出最低分 51.07。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-10,20.34,61.88,True,MethodAgent 给出最高分 90.0，StructureAgent 给出最低分 28.12。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-2,16.06,39.88,True,MethodAgent 给出最高分 100.0，IntegrityAgent 给出最低分 60.12。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-3,15.38,47.5,True,MethodAgent 给出最高分 100.0，StructureAgent 给出最低分 52.5。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-4,18.21,43.11,True,LogicAgent 给出最高分 89.11，EvidenceAgent 给出最低分 46.0。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-5,12.3,33.29,True,MethodAgent 给出最高分 94.0，IntegrityAgent 给出最低分 60.71。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-6,9.1,23.47,False,分歧未超过阈值,无需额外复核,0
+a2_2-7,19.12,50.17,True,MethodAgent 给出最高分 100.0，StructureAgent 给出最低分 49.83。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-8,19.59,51.65,True,MethodAgent 给出最高分 100.0，IntegrityAgent 给出最低分 48.35。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a2_2-9,15.98,38.49,True,LogicAgent 给出最高分 95.54，StructureAgent 给出最低分 57.05。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a3_3-1,20.7,58.96,True,MethodAgent 给出最高分 90.0，StructureAgent 给出最低分 31.04。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a3_3-2,20.99,57.75,True,MethodAgent 给出最高分 94.0，StructureAgent 给出最低分 36.25。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
+a3_3-3,15.53,35.38,True,MethodAgent 给出最高分 100.0，IntegrityAgent 给出最低分 64.62。,建议人工复核低分 Agent 指出的证据缺口，并优先核验 OCR、公式、图表和参考文献识别结果。,0
