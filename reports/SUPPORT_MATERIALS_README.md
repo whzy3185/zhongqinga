@@ -16,7 +16,7 @@ python -m unittest discover -s tests
 - `outputs/tables/`：特征、评分、优化和预测结果表。
 - `outputs/figures/`：论文图表。
 - `reports/`：审题、假设、方法、实验、验证、任务链和装配报告。
-- `paper/`：论文初稿、带图 Word 和 PDF。
+- `paper/`：论文初稿、带图 Word/PDF、Excel 表格版 Word/PDF 和表格工作簿。
 
 ## 注意
 

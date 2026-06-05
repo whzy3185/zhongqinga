@@ -41,7 +41,7 @@ python scripts\33_final_problem1_audit.py
 python scripts\34_final_q1_q2_q3_linkage_audit.py
 ```
 
-当前附件 1 `S_p1_final` 聚类最终分布为：优秀 7 篇、良好 11 篇、中等 9 篇、及格 1 篇、不及格 2 篇。问题三已改为基于问题一短板诊断和问题二关键特征权重的附件 3 论文优化模型。
+附件 1 `S_p1_final` 语义校准前的 KMeans 聚类对照分布为：优秀 7 篇、良好 11 篇、中等 9 篇、及格 1 篇、不及格 2 篇。问题三已改为基于问题一短板诊断和问题二关键特征权重的附件 3 论文优化模型。
 
 进一步评估后，发现 KMeans 的“优秀”簇只表示样本内相对最高层，不能直接等同于绝对语义上的优秀。项目新增等级语义校准层，保留 `S_p1_final` 分数和排序，仅校准最终等级解释。当前附件 1 语义校准最终分布为：优秀 3 篇、良好 6 篇、中等 9 篇、及格 8 篇、不及格 4 篇；`semantic_final_score` 与 `S_p1_final` 完全一致，Spearman 相关为 1.0000。
 
@@ -90,10 +90,14 @@ python scripts\09_run_all.py
 - `paper/main.tex`
 - `paper/main_with_figures.docx`
 - `paper/main_with_figures.pdf`
+- `paper/main_with_excel_tables.docx`
+- `paper/main_with_excel_tables.pdf`
+- `paper/tables/main_corrected_model_tables.xlsx`
 - `submission/A题支撑材料_zhongqingA.zip`
 - `submission/SUBMISSION_MANIFEST.md`
 - `reports/FINAL_QUALITY_AUDIT.md`
 - `reports/TEAM_RENAME_GUIDE.md`
+- `reports/WORD_FORMAT_AUDIT.md`
 
 ## 本文核心模型
 

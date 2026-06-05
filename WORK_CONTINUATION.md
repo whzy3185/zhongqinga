@@ -1,5 +1,44 @@
 ---
 
+## 2026-06-05 Word 格式与 Excel 表格装配
+
+本轮按题面和中青杯论文模板要求设置 Word 文档格式，并将论文中的 Markdown 表格统一重制为 Excel 表格后插入 Word。
+
+已完成：
+
+- 新增 `scripts/38_build_excel_tables_word.py`。
+- 从 `paper/main_corrected_model.md` 抽取 8 张表格，生成 `paper/tables/main_corrected_model_tables.xlsx`。
+- 通过 Excel 统一设置表头底色、边框、自动列宽和自动换行，再用 `PasteExcelTable` 插入 Word。
+- 生成完整图片版 `paper/main_with_excel_tables.docx` 和 `paper/main_with_excel_tables.pdf`。
+- 按论文模板设置：A4、四边距约 2.5 cm、题目黑体三号居中、一级标题四号黑体居中、二级/三级标题小四黑体左对齐、正文小四宋体、1.25 倍行距、摘要页为第一页、不生成目录、页脚居中页码。
+- 提交打包脚本 `scripts/12_prepare_submission.py` 已改为优先使用 Excel 表格版 Word/PDF。
+- 一键脚本 `scripts/09_run_all.py` 已追加 `scripts/38_build_excel_tables_word.py`。
+- 新增格式审计报告 `reports/WORD_FORMAT_AUDIT.md`。
+
+当前格式检查结果：
+
+- 页数：23 页。
+- Excel 表格：8 张。
+- 插入图片：12 张。
+- 目录数量：0。
+
+说明：题面要求“正文尽量控制在 20 页以内”，但本轮按用户要求不压缩图片数量，因此保留完整 12 张图片后页数为 23 页。若最终必须压缩到 20 页以内，建议人工在 Word 中缩小部分图表或将部分图表移入附录。
+
+## 2026-06-05 小范围调整：论文分级表述一致性修复
+
+本轮没有修改模型、评分脚本或结果表，只修复论文文本前后不一致问题。当前问题一最终提交分级应使用 `semantic_final_grade`，而不是 `cluster_grade`。
+
+已完成：
+
+- 将 `reports/PAPER_DRAFT_CORRECTED_MODEL.md` 摘要中的旧聚类分布改为语义校准后最终分布：优秀 3 篇、良好 6 篇、中等 9 篇、及格 8 篇、不及格 4 篇。
+- 同步修改 `paper/main_corrected_model.md`。
+- 将第 4.4 节相关表述改为“KMeans 聚类分级作为样本内相对分层结果，最终等级由语义校准确定”。
+- 将第 4.4 节中的旧聚类分布表标注为“语义校准前对照”，不再称为最终结果。
+- 保留第 4.5 节 `semantic_final_grade` 作为最终提交分级。
+- `README.md` 中的旧聚类分布也已标注为“语义校准前的 KMeans 聚类对照分布”。
+
+后续人工检查时，以 `outputs/tables/attachment1_problem1_semantic_final_grades.csv`、`reports/PROBLEM1_SEMANTIC_GRADE_CALIBRATION.md` 和论文第 4.5 节为最终分级依据。
+
 ## 2026-06-05 小范围调整：问题一等级语义校准
 
 ### 任务链逻辑评估

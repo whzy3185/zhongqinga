@@ -66,7 +66,7 @@ python -m unittest discover -s tests
 - `outputs/tables/`：特征、评分、优化和预测结果表。
 - `outputs/figures/`：论文图表。
 - `reports/`：审题、假设、方法、实验、验证、任务链和装配报告。
-- `paper/`：论文初稿、带图 Word 和 PDF。
+- `paper/`：论文初稿、带图 Word/PDF、Excel 表格版 Word/PDF 和表格工作簿。
 
 ## 注意
 
@@ -118,8 +118,14 @@ def prepare_submission() -> None:
     write_markdown(project_path("paper", "AI工具使用详情说明.md"), AI_DISCLOSURE)
     write_markdown(project_path("reports", "SUPPORT_MATERIALS_README.md"), SUPPORT_README)
 
-    copy_file(project_path("paper", "main_with_figures.pdf"), submission / "A题论文_数学建模论文智能评估系统.pdf")
-    copy_file(project_path("paper", "main_with_figures.docx"), submission / "A题论文_数学建模论文智能评估系统.docx")
+    preferred_docx = project_path("paper", "main_with_excel_tables.docx")
+    preferred_pdf = project_path("paper", "main_with_excel_tables.pdf")
+    if not preferred_docx.exists():
+        preferred_docx = project_path("paper", "main_with_figures.docx")
+    if not preferred_pdf.exists():
+        preferred_pdf = project_path("paper", "main_with_figures.pdf")
+    copy_file(preferred_pdf, submission / "A题论文_数学建模论文智能评估系统.pdf")
+    copy_file(preferred_docx, submission / "A题论文_数学建模论文智能评估系统.docx")
     copy_file(project_path("paper", "AI工具使用详情说明.md"), submission / "AI工具使用详情说明.md")
 
     for folder in ["configs", "src", "scripts", "tests"]:
@@ -127,7 +133,7 @@ def prepare_submission() -> None:
     copy_tree_filtered(project_path("outputs", "tables"), staging / "outputs" / "tables", ("*.csv",))
     copy_tree_filtered(project_path("outputs", "figures"), staging / "outputs" / "figures", ("*.png",))
     copy_tree_filtered(project_path("reports"), staging / "reports", ("*.md",))
-    copy_tree_filtered(project_path("paper"), staging / "paper", ("*.md", "*.tex", "*.docx", "*.pdf"))
+    copy_tree_filtered(project_path("paper"), staging / "paper", ("*.md", "*.tex", "*.docx", "*.pdf", "*.xlsx"))
     copy_file(project_path("README.md"), staging / "README.md")
     copy_file(project_path("requirements.txt"), staging / "requirements.txt")
     copy_file(project_path("WORK_CONTINUATION.md"), staging / "WORK_CONTINUATION.md")
@@ -142,8 +148,8 @@ def prepare_submission() -> None:
 
 | 文件 | 说明 |
 |---|---|
-| `A题论文_数学建模论文智能评估系统.pdf` | 最终论文 PDF 预览稿 |
-| `A题论文_数学建模论文智能评估系统.docx` | 可编辑 Word 稿 |
+| `A题论文_数学建模论文智能评估系统.pdf` | 最终论文 PDF 预览稿，优先使用 Excel 表格版 |
+| `A题论文_数学建模论文智能评估系统.docx` | 可编辑 Word 稿，优先使用 Excel 表格版 |
 | `A题支撑材料_zhongqingA.zip` | 代码、配置、结果表、图表、报告和论文源文件 |
 | `AI工具使用详情说明.md` | AI 工具使用披露 |
 

@@ -38,6 +38,7 @@ STEPS = [
     "33_final_problem1_audit.py",
     "34_final_q1_q2_q3_linkage_audit.py",
     "10_build_word_report.py",
+    "38_build_excel_tables_word.py",
     "14_rename_submission.py",
     # Keep packaging last so support materials include final audits and corrected outputs.
     "12_prepare_submission.py",
