@@ -1,0 +1,2 @@
+﻿paper_id,raw_score,raw_grade,given_prior,calibrated_score,calibrated_grade,conflict_level,likely_overrewarded_features,high_rule_dimensions
+a3_3-3,89.94,优秀,中等,74.5,中等,高,formula_count_regex=292(P84%)；table_count_regex=13(P77%)；figure_count_regex=28(P84%)；model_keyword_count=311(P100%)；algorithm_keyword_count=155(P100%)；result_keyword_count=168(P100%)；innovation_keyword_count=72(P91%),logic_score=96.67；method_score=100.00；evidence_score=93.62；expression_score=85.00；innovation_score=94.38

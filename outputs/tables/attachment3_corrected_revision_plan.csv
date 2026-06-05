@@ -1,0 +1,4 @@
+﻿paper_id,file_name,given_grade_prior,model_raw_before_score,model_raw_before_grade,raw_score,raw_grade,corrected_score,corrected_grade,corrected_before_score,corrected_before_grade,prior_conflict_flag,g_valid,g_stack,penalty,ai_trace_score,ai_trace_level,logic_gap_count,predicted_gain,corrected_after_score_pred,corrected_after_grade_pred,reason,revision_suggestions
+a3_3-1,3-1.pdf,中等,71.22,中等,71.22,中等,59.26,及格,59.26,中等,0,0.4942,0.7,0.6337,9.11,低,1,3.0,62.26,及格,公式数量较多但有效解释比例偏低；假设-变量-模型-结果链条不完整,新增符号说明表，统一变量、参数、单位和取值范围。
+a3_3-2,3-2.pdf,中等,74.35,中等,74.35,中等,60.24,及格,60.24,中等,0,0.4362,0.6483,0.8199,82.6,高,1,5.0,65.24,中等,公式数量较多但有效解释比例偏低；假设-变量-模型-结果链条不完整；存在形式指标堆砌风险,补充模型假设表，逐条说明假设对应的问题条件、变量和约束。；压缩模板化表述，保留关键交互记录和人工修改说明，降低未披露 AI 使用风险。
+a3_3-3,3-3.pdf,中等,89.94,优秀,89.94,优秀,74.43,中等,74.43,中等,1,0.7636,0.8141,8.4608,100.0,高,0,2.0,76.43,良好,公式数量较多但有效解释比例偏低；结论可追溯性不足；附件3题面中等先验与原始优秀等级冲突,压缩模板化表述，保留关键交互记录和人工修改说明，降低未披露 AI 使用风险。

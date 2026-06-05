@@ -18,12 +18,12 @@ paper/main_with_figures.docx,file_exists,PASS,1194568 bytes
 paper/main_with_figures.pdf,file_exists,PASS,1496248 bytes
 submission/A题论文_数学建模论文智能评估系统.pdf,file_exists,PASS,1496248 bytes
 submission/A题论文_数学建模论文智能评估系统.docx,file_exists,PASS,1194568 bytes
-submission/A题支撑材料_zhongqingA.zip,file_exists,PASS,3767004 bytes
+submission/A题支撑材料_zhongqingA.zip,file_exists,PASS,4226569 bytes
 submission/AI工具使用详情说明.md,file_exists,PASS,1570 bytes
 submission/SUBMISSION_MANIFEST.md,file_exists,PASS,706 bytes
 paper/main_with_figures.pdf,pdf_pages,PASS,21 pages
 submission/A题论文_数学建模论文智能评估系统.pdf,pdf_pages,PASS,21 pages
-submission/A题支撑材料_zhongqingA.zip,zip_contents,PASS,165 files; missing=[]
+submission/A题支撑材料_zhongqingA.zip,zip_contents,PASS,194 files; missing=[]
 features.csv,row_count,PASS,"43 rows; attachments={'attachment1': 30, 'attachment2': 10, 'attachment3': 3}"
 attachment1_quality_grades.csv,grade_count,PASS,"{'良好': 12, '优秀': 6, '及格': 5, '中等': 4, '不及格': 3}"
 attachment3_revision_plan.csv,given_prior,PASS,"[{'paper_id': 'a3_3-1', 'before_grade': '中等', 'after_grade_pred': '中等'}, {'paper_id': 'a3_3-2', 'before_grade': '中等', 'after_grade_pred': '良好'}, {'paper_id': 'a3_3-3', 'before_grade': '中等', 'after_grade_pred': '良好'}]"
